@@ -314,11 +314,9 @@ class BYTETracker:
         self.tracked_stracks = _joint_stracks(self.tracked_stracks, refind_stracks)
         self.lost_stracks = _sub_stracks(self.lost_stracks, self.tracked_stracks)
         self.lost_stracks.extend(lost_stracks)
-        # A track found again is no longer removed, else its next miss would drop it at once
-        self.removed_stracks = _sub_stracks(self.removed_stracks, refind_stracks)
+        self.removed_stracks.extend(removed_stracks)
         self.lost_stracks = _sub_stracks(self.lost_stracks, self.removed_stracks)
         self.tracked_stracks, self.lost_stracks = _remove_duplicate_stracks(self.tracked_stracks, self.lost_stracks)
-        self.removed_stracks.extend(removed_stracks)
         if len(self.removed_stracks) > self._MAX_REMOVED_TRACKS:
             self.removed_stracks = self.removed_stracks[-self._MAX_REMOVED_TRACKS :]
 
